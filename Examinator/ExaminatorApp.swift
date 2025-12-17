@@ -11,7 +11,8 @@ import SwiftUI
 struct ExaminatorApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            QuizRootView()
+                .background(.ultraThinMaterial)
         }
     }
 }
