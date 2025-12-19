@@ -9,10 +9,16 @@ import SwiftUI
 
 @main
 struct ExaminatorApp: App {
+    init() {
+        _ = PhoneSessionManager.shared  
+    }
+    
     var body: some Scene {
         WindowGroup {
-            QuizRootView()
-                .background(.ultraThinMaterial)
+            //HardQuizView()
+            TabBarView()
+            //QuizRootView()
+            //    .background(.ultraThinMaterial)
         }
     }
 }

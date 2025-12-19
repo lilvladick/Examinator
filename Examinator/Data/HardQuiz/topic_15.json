@@ -1,0 +1,46 @@
+[
+  {
+    "id": "075ab031-f88f-4e12-8842-653514fa33fe",
+    "topicNumber": 15,
+    "topicTitle": "Тема 15",
+    "type": "singleChoice",
+    "text": "Что является ключевой идеей данной темы?",
+    "options": [
+      {
+        "id": 0,
+        "text": "Первый вариант"
+      },
+      {
+        "id": 1,
+        "text": "Второй вариант"
+      },
+      {
+        "id": 2,
+        "text": "Третий вариант"
+      }
+    ],
+    "correctAnswerIds": [
+      0
+    ],
+    "canonicalAnswer": null,
+    "requiredKeywords": null,
+    "explanation": "Тема описывает базовые теоретические положения курса.",
+    "difficulty": 2
+  },
+  {
+    "id": "4c83d1af-9ff0-4663-9cd7-e8feb58f2744",
+    "topicNumber": 15,
+    "topicTitle": "Тема 15",
+    "type": "open",
+    "text": "Кратко опишите основное понятие темы.",
+    "options": null,
+    "correctAnswerIds": null,
+    "canonicalAnswer": "Тема описывает базовые теоретические положения курса.",
+    "requiredKeywords": [
+      "основн",
+      "понят"
+    ],
+    "explanation": "Тема описывает базовые теоретические положения курса.",
+    "difficulty": 3
+  }
+]

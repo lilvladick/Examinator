@@ -7,7 +7,25 @@
 		<key>Examinator.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
+		<key>Shargalka Watch App.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
 			<integer>0</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>5E1E43C22EF5AA8F007D5DA1</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>5ECBC0152EF1D6DF00ECD99C</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>

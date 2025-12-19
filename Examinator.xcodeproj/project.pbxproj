@@ -6,11 +6,45 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5E1E43CD2EF5AA91007D5DA1 /* Shargalka Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5E1E43C32EF5AA8F007D5DA1 /* Shargalka Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E1E43CB2EF5AA91007D5DA1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5ECBC00E2EF1D6DF00ECD99C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E1E43C22EF5AA8F007D5DA1;
+			remoteInfo = "Shargalka Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5E1E43CE2EF5AA91007D5DA1 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				5E1E43CD2EF5AA91007D5DA1 /* Shargalka Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		5E1E43C32EF5AA8F007D5DA1 /* Shargalka Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Shargalka Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5ECBC0162EF1D6DF00ECD99C /* Examinator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Examinator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		5E1E43C42EF5AA8F007D5DA1 /* Shargalka Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Shargalka Watch App";
+			sourceTree = "<group>";
+		};
 		5ECBC0182EF1D6DF00ECD99C /* Examinator */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Examinator;
@@ -19,6 +53,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5E1E43C02EF5AA8F007D5DA1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5ECBC0132EF1D6DF00ECD99C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -33,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				5ECBC0182EF1D6DF00ECD99C /* Examinator */,
+				5E1E43C42EF5AA8F007D5DA1 /* Shargalka Watch App */,
 				5ECBC0172EF1D6DF00ECD99C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				5ECBC0162EF1D6DF00ECD99C /* Examinator.app */,
+				5E1E43C32EF5AA8F007D5DA1 /* Shargalka Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +91,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5E1E43C22EF5AA8F007D5DA1 /* Shargalka Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E1E43D12EF5AA91007D5DA1 /* Build configuration list for PBXNativeTarget "Shargalka Watch App" */;
+			buildPhases = (
+				5E1E43BF2EF5AA8F007D5DA1 /* Sources */,
+				5E1E43C02EF5AA8F007D5DA1 /* Frameworks */,
+				5E1E43C12EF5AA8F007D5DA1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5E1E43C42EF5AA8F007D5DA1 /* Shargalka Watch App */,
+			);
+			name = "Shargalka Watch App";
+			packageProductDependencies = (
+			);
+			productName = "Shargalka Watch App";
+			productReference = 5E1E43C32EF5AA8F007D5DA1 /* Shargalka Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 		5ECBC0152EF1D6DF00ECD99C /* Examinator */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5ECBC0212EF1D6E100ECD99C /* Build configuration list for PBXNativeTarget "Examinator" */;
@@ -55,10 +120,12 @@
 				5ECBC0122EF1D6DF00ECD99C /* Sources */,
 				5ECBC0132EF1D6DF00ECD99C /* Frameworks */,
 				5ECBC0142EF1D6DF00ECD99C /* Resources */,
+				5E1E43CE2EF5AA91007D5DA1 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5E1E43CC2EF5AA91007D5DA1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				5ECBC0182EF1D6DF00ECD99C /* Examinator */,
@@ -80,6 +147,9 @@
 				LastSwiftUpdateCheck = 2610;
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
+					5E1E43C22EF5AA8F007D5DA1 = {
+						CreatedOnToolsVersion = 26.1;
+					};
 					5ECBC0152EF1D6DF00ECD99C = {
 						CreatedOnToolsVersion = 26.1;
 					};
@@ -100,11 +170,19 @@
 			projectRoot = "";
 			targets = (
 				5ECBC0152EF1D6DF00ECD99C /* Examinator */,
+				5E1E43C22EF5AA8F007D5DA1 /* Shargalka Watch App */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		5E1E43C12EF5AA8F007D5DA1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5ECBC0142EF1D6DF00ECD99C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +193,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5E1E43BF2EF5AA8F007D5DA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5ECBC0122EF1D6DF00ECD99C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +209,81 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5E1E43CC2EF5AA91007D5DA1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E1E43C22EF5AA8F007D5DA1 /* Shargalka Watch App */;
+			targetProxy = 5E1E43CB2EF5AA91007D5DA1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		5E1E43CF2EF5AA91007D5DA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BDHB667Z99;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Shargalka;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.MegaNews.Examinator;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MegaNews.Examinator.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.1;
+			};
+			name = Debug;
+		};
+		5E1E43D02EF5AA91007D5DA1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BDHB667Z99;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Shargalka;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.MegaNews.Examinator;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MegaNews.Examinator.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.1;
+			};
+			name = Release;
+		};
 		5ECBC01F2EF1D6E100ECD99C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -313,6 +472,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5E1E43D12EF5AA91007D5DA1 /* Build configuration list for PBXNativeTarget "Shargalka Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1E43CF2EF5AA91007D5DA1 /* Debug */,
+				5E1E43D02EF5AA91007D5DA1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		5ECBC0112EF1D6DF00ECD99C /* Build configuration list for PBXProject "Examinator" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

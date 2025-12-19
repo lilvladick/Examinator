@@ -25,6 +25,18 @@ final class QuizLoader {
             )
         }
     }
+    
+    static func load_json(from filename: String) -> [HardQuizQuestion] {
+        guard
+            let url = Bundle.main.url(forResource: filename, withExtension: "json"),
+            let data = try? Data(contentsOf: url),
+            let questions = try? JSONDecoder().decode([HardQuizQuestion].self, from: data)
+        else {
+            fatalError("Не удалось загрузить \(filename).json")
+        }
+
+        return questions
+    }
 
     private static func parseCSVLine(_ line: String) -> [String] {
         var result: [String] = []

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "6b400f1f-69fb-4a37-b0ef-7d30cf41b447",
+    "topicNumber": 1,
+    "topicTitle": "Структура компилятора",
+    "type": "singleChoice",
+    "text": "Какова основная задача компилятора?",
+    "options": [
+      {
+        "id": 0,
+        "text": "Выполнение программы"
+      },
+      {
+        "id": 1,
+        "text": "Преобразование программы с сохранением семантики"
+      },
+      {
+        "id": 2,
+        "text": "Оптимизация памяти"
+      }
+    ],
+    "correctAnswerIds": [
+      1
+    ],
+    "canonicalAnswer": null,
+    "requiredKeywords": null,
+    "explanation": "Компилятор делится на фазы анализа и синтеза.",
+    "difficulty": 2
+  },
+  {
+    "id": "73766b53-7a3a-4c31-ae94-52a14c15bb4e",
+    "topicNumber": 1,
+    "topicTitle": "Структура компилятора",
+    "type": "open",
+    "text": "Перечислите основные фазы компилятора.",
+    "options": null,
+    "correctAnswerIds": null,
+    "canonicalAnswer": "Компилятор делится на фазы анализа и синтеза.",
+    "requiredKeywords": [
+      "лекс",
+      "синтакс",
+      "семан",
+      "генерац"
+    ],
+    "explanation": "Компилятор делится на фазы анализа и синтеза.",
+    "difficulty": 3
+  }
+]
