@@ -9,17 +9,13 @@ struct QuizStartView: View {
             Text("Экзамен Калабина")
                 .font(.largeTitle)
                 .bold()
-            Button {
-                vm.startQuiz()
-            } label: {
+            Button(action: { vm.startQuiz() }) {
                 Text("Начать")
                     .font(.title3)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .foregroundColor(.white)
-                    .cornerRadius(14)
+                    .fontWeight(.semibold)
             }
+            .buttonStyle(PrimaryButtonStyle(filled: true))
+            .padding(.horizontal, AppStyle.horizontalPadding)
 
             Text("Лучший счет: \(vm.bestScore)")
                 .foregroundColor(.secondary)

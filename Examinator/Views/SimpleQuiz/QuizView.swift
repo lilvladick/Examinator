@@ -1,30 +1,24 @@
 import SwiftUI
 
 struct QuizView: View {
-
     @ObservedObject var vm: QuizViewModel
 
     var body: some View {
         VStack(spacing: 24) {
-
             QuizHeaderView(progress: vm.progress)
                 .transition(.asymmetric(
-                        insertion: .move(edge: .trailing).combined(with: .opacity),
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
-                    .animation(.easeInOut, value: vm.currentIndex)
+                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                    removal: .move(edge: .leading).combined(with: .opacity)))
+                .animation(.easeInOut, value: vm.currentIndex)
 
             Spacer(minLength: 8)
 
             if let question = vm.currentQuestion {
-
                 QuizCardView(text: question.question)
                     .transition(.asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
+                        removal: .move(edge: .leading).combined(with: .opacity)))
                     .animation(.easeInOut, value: vm.currentIndex)
-
 
                 ForEach(vm.currentAnswers, id: \.self) { answer in
                     QuizAnswerButtonView(
@@ -40,17 +34,26 @@ struct QuizView: View {
             HStack {
                 Text("\(vm.currentIndex + 1) / \(vm.questions.count)")
                     .foregroundColor(.secondary)
+                    .padding(.leading, AppStyle.horizontalPadding)
 
                 Spacer()
 
                 if vm.selectedAnswer != nil {
-                    Button("Далее") {
-                        vm.nextQuestion()
+                    Button(action: { vm.nextQuestion() }) {
+                        Text("Далее")
+                            .fontWeight(.semibold)
                     }
+                    .buttonStyle(PrimaryButtonStyle(filled: true))
+                    .padding(.horizontal, AppStyle.horizontalPadding)
+                } else {
+                    // placeholder for alignment
+                    Rectangle().fill(Color.clear).frame(width: 120, height: 44)
+                        .padding(.horizontal, AppStyle.horizontalPadding)
                 }
             }
+            .padding(.bottom, 12)
         }
-        .padding()
+        .padding(.vertical)
     }
 
     private func buttonState(_ answer: String) -> AnswerState {
@@ -67,6 +70,4 @@ struct QuizView: View {
         }
         return .disabled
     }
-
 }
-

@@ -7,7 +7,6 @@ struct PDFPickerView: View {
     var body: some View {
         NavigationView {
             VStack(spacing: 32) {
-                // Заголовок с иконкой
                 VStack(spacing: 16) {
                     Image(systemName: "doc.text.fill")
                         .font(.system(size: 60))
@@ -149,13 +148,5 @@ struct PDFPickerView: View {
                 }
             }
         }
-    }
-}
-
-struct ScaleButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }

@@ -1,27 +1,24 @@
 import SwiftUI
 
 struct QuizHeaderView: View {
-
     let progress: Double
 
     var body: some View {
-        GeometryReader { geo in
-            ZStack(alignment: .leading) {
-                Capsule()
-                    .fill(Color.secondary.opacity(0.15))
-
-                Capsule()
-                    .fill(
-                        LinearGradient(
-                            colors: [.blue, .cyan],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
-                    .frame(width: geo.size.width * progress)
-                    .animation(.easeInOut(duration: 0.35), value: progress)
-            }
+        ZStack(alignment: .leading) {
+            Capsule()
+                .fill(Color.secondary.opacity(0.12))
+            Capsule()
+                .fill(AppStyle.accentGradient)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(width: nil)
+                .mask(GeometryReader { geo in
+                    Rectangle()
+                        .frame(width: geo.size.width * CGFloat(max(0, min(1, progress))))
+                })
+                .animation(.easeInOut(duration: 0.35), value: progress)
         }
         .frame(height: 14)
+        .appCard()
+        .padding(.horizontal, AppStyle.horizontalPadding)
     }
 }

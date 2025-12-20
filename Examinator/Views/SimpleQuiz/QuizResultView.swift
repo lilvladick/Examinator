@@ -10,18 +10,18 @@ struct QuizResultView: View {
                 .font(.system(size: 64))
                 .scaleEffect(1.1)
                 .animation(.spring(), value: vm.score)
+
             Text("Счёт: \(vm.score) / \(vm.questions.count)")
                 .font(.title2)
+
             Text("Время: \(format(vm.elapsedTime))")
                 .foregroundColor(.secondary)
+
             Button("Начать заново") {
                 vm.state = .start
             }
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(Color.blue)
-            .foregroundColor(.white)
-            .cornerRadius(14)
+            .buttonStyle(PrimaryButtonStyle(filled: true))
+            .padding(.horizontal, AppStyle.horizontalPadding)
 
             Spacer()
         }

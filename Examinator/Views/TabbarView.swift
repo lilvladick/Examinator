@@ -9,7 +9,7 @@ struct TabBarView: View {
     
     var body: some View {
         TabView(selection: $selectedTabs) {
-            Tab("Easy Quest", systemImage: "questionmark.text.page", value: .easyQuest) {
+            Tab("Easy Quiz", systemImage: "questionmark.text.page", value: .easyQuest) {
                 QuizRootView()
             }
             Tab("PDF", systemImage: "text.document", value: .shpargalka) {
