@@ -1,27 +1,57 @@
 import WatchConnectivity
 import os
+import Combine
 
 final class PhoneSessionManager: NSObject, WCSessionDelegate {
+
     static let shared = PhoneSessionManager()
-    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "app", category: "WCSession")
+
+    private let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "app",
+        category: "WCSession"
+    )
+
+    @Published private(set) var isActivated: Bool = false
+    @Published private(set) var statusMessage: String? = nil
 
     private override init() {
         super.init()
-        guard WCSession.isSupported() else {
-            logger.error("WCSession not supported on this device")
-            return
-        }
-        let session = WCSession.default
-        session.delegate = self
-        session.activate()
-        logger.log("WCSession activate called")
     }
 
-    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-        if let e = error {
-            logger.error("activationDidCompleteWith error: \(String(describing: e))")
+    func activateIfNeeded() {
+        guard WCSession.isSupported() else {
+            statusMessage = "WatchConnectivity не поддерживается"
+            logger.error("WCSession not supported")
+            return
+        }
+
+        let session = WCSession.default
+        session.delegate = self
+
+        if session.activationState == .activated {
+            isActivated = true
+            statusMessage = "Сессия с Apple Watch установлена"
+            logger.log("WCSession already activated")
         } else {
-            logger.log("activationDidCompleteWith state: \(activationState.rawValue)")
+            session.activate()
+            logger.log("WCSession activate called")
+        }
+    }
+
+    func session(
+        _ session: WCSession,
+        activationDidCompleteWith activationState: WCSessionActivationState,
+        error: Error?
+    ) {
+        DispatchQueue.main.async {
+            if let e = error {
+                self.logger.error("activation error: \(e.localizedDescription)")
+                self.statusMessage = "Ошибка сессии: \(e.localizedDescription)"
+            } else if activationState == .activated {
+                self.isActivated = true
+                self.statusMessage = "Сессия с Apple Watch установлена"
+                self.logger.log("activation completed successfully")
+            }
         }
     }
 
@@ -29,21 +59,26 @@ final class PhoneSessionManager: NSObject, WCSessionDelegate {
     func sessionDidBecomeInactive(_ session: WCSession) {
         logger.log("sessionDidBecomeInactive")
     }
+
     func sessionDidDeactivate(_ session: WCSession) {
-        logger.log("sessionDidDeactivate -> activate again")
+        logger.log("sessionDidDeactivate -> reactivating")
         WCSession.default.activate()
     }
     #endif
 
     func sessionReachabilityDidChange(_ session: WCSession) {
-        logger.log("reachability changed: isReachable=\(session.isReachable)")
+        logger.log("reachability changed: \(session.isReachable)")
     }
 
-    func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+    func session(
+        _ session: WCSession,
+        didFinish fileTransfer: WCSessionFileTransfer,
+        error: Error?
+    ) {
         if let e = error {
-            logger.error("fileTransfer finished with error: \(String(describing: e))")
+            logger.error("fileTransfer error: \(e.localizedDescription)")
         } else {
-            logger.log("fileTransfer finished successfully: \(fileTransfer)")
+            logger.log("fileTransfer finished successfully")
         }
     }
 }

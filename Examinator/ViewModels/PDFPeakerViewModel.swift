@@ -11,6 +11,8 @@ final class PDFPickerViewModel: ObservableObject {
     @Published var pageCount: Int = 0
     @Published var previewImage: UIImage? = nil
     @Published var errorMessage: String? = nil
+    @Published var sessionStatusMessage: String? = nil
+
     
     private var cancellables = Set<AnyCancellable>()
     
@@ -36,6 +38,11 @@ final class PDFPickerViewModel: ObservableObject {
             selectedPDFURL = destURL
             selectedPDFName = destURL.lastPathComponent
             pageCount = try getPDFPageCount(at: destURL)
+            
+            let sessionManager = PhoneSessionManager.shared
+            sessionManager.activateIfNeeded()
+            sessionStatusMessage = sessionManager.statusMessage
+            
             await renderPreviewAsync(url: destURL)
         } catch {
             errorMessage = "Не удалось обработать файл: \(error.localizedDescription)"

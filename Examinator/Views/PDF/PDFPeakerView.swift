@@ -116,9 +116,23 @@ struct PDFPickerView: View {
                         vm.sendToWatch()
                     }
                 }) {
+                    if let msg = vm.sessionStatusMessage {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(.green)
+
+                            Text(msg)
+                                .font(.caption)
+                                .foregroundColor(.green)
+                        }
+                        .padding(.vertical, 6)
+                        .transition(.opacity)
+                    }
+                    
                     HStack(spacing: 12) {
                         Image(systemName: "applewatch.and.arrow.forward")
                             .font(.headline)
+
                         
                         Text("Отправить на Watch")
                             .fontWeight(.semibold)
